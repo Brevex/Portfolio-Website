@@ -1,0 +1,19 @@
+.site-footer {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter);
+  color: var(--text-muted);
+}
+
+.site-footer__top {
+  display: none;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .site-footer__top {
+    display: flex;
+    width: fit-content;
+    margin-bottom: var(--space-3);
+  }
+}

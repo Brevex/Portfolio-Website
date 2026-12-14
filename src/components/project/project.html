@@ -1,0 +1,29 @@
+<article class="project">
+  <div class="project__header">
+    <h3 class="project__name">{{name}}</h3>
+    <p class="project__summary">{{summary}}</p>
+  </div>
+  <div class="project__visual">
+    {{> (lookup . "visual")}}
+  </div>
+  {{#> disclosure}}
+    {{#*inline "disclosure-subject"}}{{name}}{{/inline}}
+    <div class="project__details">
+      <div class="project__about">
+        <p class="project__description">{{description}}</p>
+        <a class="button reticle" href="{{href}}">
+          <span class="bracketed">{{@root.ui.viewCode}}</span>
+          <span class="visually-hidden">: {{name}}</span>
+        </a>
+      </div>
+      <dl>
+        {{#each facts}}
+          <div class="project__fact">
+            <dt class="project__label">{{label}}</dt>
+            <dd class="project__value">{{value}}</dd>
+          </div>
+        {{/each}}
+      </dl>
+    </div>
+  {{/disclosure}}
+</article>

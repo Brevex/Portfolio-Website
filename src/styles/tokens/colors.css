@@ -1,0 +1,42 @@
+:root {
+  --ox-950: #070505;
+  --ox-900: #0c0808;
+  --ox-850: #130d0d;
+  --ox-800: #1b1212;
+  --ox-700: #2e1617;
+  --ox-600: #4d181c;
+  --ox-500: #6e1c22;
+  --ox-400: #8f232a;
+  --ox-300: #b0363b;
+
+  --rose-500: #8e6e70;
+  --rose-400: #a98a8b;
+  --rose-200: #d6c9c7;
+  --bone-100: #ebe5e2;
+  --bone-50: #f6f2ef;
+
+  --blush-300: #e3a49b;
+  --blush-200: #f0c9b8;
+
+  --surface-page: var(--ox-950);
+  --surface-sunken: var(--ox-900);
+  --surface-card: var(--ox-850);
+  --surface-raised: var(--ox-800);
+  --surface-highlight: var(--ox-700);
+
+  --text-bright: var(--bone-50);
+  --text-primary: var(--bone-100);
+  --text-secondary: var(--rose-200);
+  --text-muted: var(--rose-400);
+  --text-screen: var(--blush-200);
+
+  --line-subtle: var(--ox-600);
+  --line-default: var(--ox-500);
+  --line-strong: var(--ox-400);
+  --line-control: var(--rose-500);
+
+  --accent: var(--ox-300);
+  --marker: var(--blush-300);
+  --selection: var(--ox-500);
+  --tint: var(--rose-500);
+}

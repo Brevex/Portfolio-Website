@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__brand reticle" href="#top">
+      <img class="site-header__logo" src="/src/assets/images/logo.webp" alt="" width="163" height="168" />
+      <span class="site-header__name">{{profile.shortName}}</span>
+      <span class="visually-hidden">{{@root.ui.backToStart}}</span>
+    </a>
+    <nav class="site-header__nav" aria-label="{{@root.ui.mainMenu}}">
+      {{#each navigation}}
+        <a class="nav-link reticle" href="#{{id}}">{{title}}</a>
+      {{/each}}
+    </nav>
+    <div class="site-header__languages">
+      {{#each languages}}
+        <a class="site-header__language button button--plain reticle" href="{{href}}" lang="{{lang}}" hreflang="{{lang}}">
+          <span class="bracketed">{{name}}</span>
+        </a>
+      {{/each}}
+    </div>
+  </div>
+</header>

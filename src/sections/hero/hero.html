@@ -1,0 +1,37 @@
+<section class="hero" aria-label="{{@root.ui.introduction}}">
+  <div class="hero__intro">
+    <h1 class="hero__name">{{profile.name}}</h1>
+    <p class="hero__role">{{profile.role}}</p>
+    <p class="hero__summary">{{profile.summary}}</p>
+    <div class="hero__actions">
+      <a class="button button--large reticle" href="{{profile.links.linkedin}}">
+        <span class="bracketed">{{@root.ui.talkOnLinkedin}}</span>
+      </a>
+      <a class="button button--large button--plain reticle" href="{{profile.links.github}}">
+        <span class="bracketed"><span class="hero__verb">{{@root.ui.view}} </span>GitHub</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__visual">
+    <div class="hero__monitor">
+      <img
+        class="hero__monitor-image"
+        src="/src/assets/images/crt-monitor.webp"
+        alt="{{@root.ui.monitor}}"
+        width="944"
+        height="880"
+        fetchpriority="high"
+      />
+      <div class="hero__screen">
+        <canvas class="hero__fabric" aria-hidden="true"></canvas>
+        <div class="hero__target reticle" aria-hidden="true"><span class="hero__target-label">error</span></div>
+        <div class="hero__expertise">
+          {{#each profile.expertise}}
+            <span>{{this}}</span>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

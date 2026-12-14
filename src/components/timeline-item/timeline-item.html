@@ -1,0 +1,32 @@
+<li class="timeline-item reticle">
+  <div class="timeline-item__logo">
+    <img src="{{logo}}" alt="" width="256" height="256" loading="lazy" />
+  </div>
+  <div class="timeline-item__body">
+    <div class="timeline-item__header">
+      <p class="timeline-item__period">{{start}} – {{#if end}}{{end}}{{else}}{{@root.ui.present}}{{/if}}</p>
+      <h3 class="timeline-item__title">{{title}}</h3>
+      <p class="timeline-item__organization">{{organization}}</p>
+      <p class="timeline-item__summary">{{summary}}</p>
+    </div>
+
+    {{#> disclosure}}
+      {{#*inline "disclosure-subject"}}{{title}}, {{organization}}{{/inline}}
+      <div class="timeline-item__panel">
+        <p class="timeline-item__description">{{description}}</p>
+        {{#if highlights.length}}
+          <h4 class="timeline-item__label">{{@root.ui.highlights}}</h4>
+          <ul class="timeline-item__highlights">
+            {{#each highlights}}
+              <li class="timeline-item__highlight">{{this}}</li>
+            {{/each}}
+          </ul>
+        {{/if}}
+        {{#if stack.length}}
+          <h4 class="timeline-item__label">{{@root.ui.technologies}}</h4>
+          <p class="timeline-item__stack">{{#each stack}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+        {{/if}}
+      </div>
+    {{/disclosure}}
+  </div>
+</li>

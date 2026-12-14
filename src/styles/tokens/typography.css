@@ -1,0 +1,17 @@
+:root {
+  --font-pixel: "Pixelify Sans", "Silkscreen", ui-monospace, monospace;
+  --font-terminal: "VT323", "Courier New", ui-monospace, monospace;
+  --font-ui: "Chakra Petch", "Eurostile", "Microgramma", system-ui, sans-serif;
+
+  --size-body: 16px;
+  --size-label: 20px;
+  --size-title: 24px;
+  --size-lead: clamp(24px, min(2.4vw, 3.6vh), 30px);
+  --size-heading: clamp(32px, 4vw, 44px);
+  --size-display: clamp(48px, min(7vw, 11vh), 92px);
+
+  --tracking-pixel: 0.06em;
+  --tracking-terminal: 0.04em;
+
+  --measure: 68ch;
+}

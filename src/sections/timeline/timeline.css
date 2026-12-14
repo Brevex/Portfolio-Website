@@ -1,0 +1,30 @@
+.timeline {
+  --timeline-marker: 20px;
+  --timeline-indent: var(--space-7);
+
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--timeline-indent);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: calc(var(--timeline-marker) / 2 - 1px);
+  width: 2px;
+  background: var(--line-subtle);
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    gap: var(--space-4);
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    left: calc(var(--space-4) + var(--touch-target) / 2);
+  }
+}

@@ -1,0 +1,58 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-block: var(--header-clearance) calc(var(--header-bottom) + var(--space-2));
+  scrollbar-color: var(--line-default) var(--surface-page);
+  interpolate-size: allow-keywords;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-bright);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text-primary);
+}

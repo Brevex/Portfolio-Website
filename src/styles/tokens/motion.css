@@ -1,0 +1,9 @@
+:root {
+  --motion-fast: 120ms steps(3, end);
+  --motion-base: 240ms steps(6, end);
+  --motion-idle: 700ms steps(1, end);
+  --motion-develop: 1200ms steps(28, end);
+
+  --boot-screen: 400ms;
+  --boot-technologies: 1000ms;
+}

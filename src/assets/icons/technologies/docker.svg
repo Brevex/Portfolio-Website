@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="64" height="64" viewBox="0 0 32 32" fill="currentColor" shape-rendering="crispEdges">
+  <path opacity="0.4" d="M6 9h4v4h-4zM11 9h4v4h-4zM16 9h4v4h-4zM1 14h4v4h-4zM6 14h4v4h-4zM11 14h4v4h-4zM16 14h4v4h-4zM21 14h4v4h-4z" />
+  <path d="M27 12h1v1h-1zM26 13h3v1h-3zM26 14h4v2h-4zM27 16h5v2h-5zM26 18h5v1h-5zM0 19h30v1h-30zM0 20h28v1h-28zM0 21h6v1h-6zM8 21h19v1h-19zM1 22h5v1h-5zM8 22h18v1h-18zM1 23h24v1h-24zM2 24h22v1h-22zM4 25h18v1h-18zM6 26h13v1h-13zM9 27h7v1h-7z" />
+  <g class="idle-hop">
+    <path opacity="0.4" d="M16 4h4v4h-4z" />
+  </g>
+</svg>

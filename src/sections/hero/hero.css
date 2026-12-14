@@ -1,0 +1,284 @@
+.hero {
+  --monitor-width: min(500px, 60vh);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--monitor-width);
+  flex-grow: 1;
+  align-items: center;
+  gap: var(--space-7);
+  padding: calc(var(--header-height) + var(--space-5)) 0 var(--space-7);
+}
+
+.hero__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.hero__name {
+  font-family: var(--font-pixel);
+  font-size: var(--size-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-pixel);
+  text-shadow: -4px 4px 0 var(--line-default);
+}
+
+.hero__role {
+  font-family: var(--font-pixel);
+  font-size: var(--size-lead);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-pixel);
+  text-wrap: balance;
+}
+
+.hero__summary {
+  max-width: 60ch;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.hero__visual {
+  position: relative;
+}
+
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: -1;
+  width: 1600px;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--light), transparent 72%);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: light-on var(--boot-screen) steps(1, end) backwards;
+}
+
+.hero__monitor {
+  position: relative;
+  aspect-ratio: 944 / 880;
+  container-type: inline-size;
+}
+
+.hero__monitor-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__screen {
+  position: absolute;
+  inset: 12.5% 11.5% 24.5%;
+  overflow: hidden;
+  border-radius: 4% / 5%;
+  color: var(--text-screen);
+  font-family: var(--font-terminal);
+  text-shadow: var(--glow-screen);
+  animation: screen-on var(--boot-screen) steps(5, end) backwards;
+}
+
+.hero__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pattern-scanlines);
+}
+
+.hero__fabric {
+  --fabric-dark: var(--surface-highlight);
+  --fabric-light: var(--line-default);
+  --fabric-loose: var(--marker);
+  --fabric-hole: var(--surface-page);
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(#000 40%, transparent 58%);
+}
+
+.hero__target {
+  --column: calc(100% / 96);
+  --row: calc(100% / 73);
+  --slack: 3;
+  --reticle-from: -18%;
+  --reticle-to: 0px;
+
+  position: absolute;
+  top: calc((var(--flaw-y, 0) - var(--slack)) * var(--row));
+  left: calc((var(--flaw-x, 0) - var(--slack)) * var(--column));
+  width: calc((var(--flaw-width, 0) + 2 * var(--slack)) * var(--column));
+  height: calc((var(--flaw-height, 0) + 2 * var(--slack)) * var(--row));
+}
+
+.hero__target::before {
+  --reticle-color: var(--text-screen);
+  --reticle-weight: 2px;
+}
+
+.hero__target-label {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  font-size: 5cqw;
+  line-height: 1.2;
+  visibility: hidden;
+}
+
+.hero__monitor[data-scan="locked"] .hero__target-label {
+  visibility: visible;
+}
+
+.hero__expertise {
+  position: absolute;
+  bottom: 7%;
+  left: 7%;
+  display: grid;
+  font-size: 7.8cqw;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@keyframes screen-on {
+  from {
+    clip-path: inset(49% 40%);
+  }
+
+  40% {
+    clip-path: inset(49% 0);
+  }
+}
+
+@keyframes light-on {
+  0%,
+  60% {
+    opacity: 0;
+  }
+
+  40%,
+  80% {
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero {
+    --monitor-width: min(100%, 500px);
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: calc(var(--header-height) + var(--space-7));
+  }
+
+  .hero__visual {
+    width: var(--monitor-width);
+    margin: 0 auto;
+  }
+
+  .hero__name {
+    text-shadow: 0 -4px 0 var(--line-default);
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero {
+    --above-monitor: var(--touch-target);
+    --below-monitor: 152px;
+    --monitor-height: calc(var(--monitor-width) * 880 / 944);
+    --monitor-width: min(
+      100vw - 2 * var(--gutter),
+      (100svh - var(--header-height) - var(--above-monitor) - var(--below-monitor)) * 944 / 880
+    );
+
+    gap: var(--space-4);
+    padding: var(--above-monitor) 0 var(--space-6);
+  }
+
+  .hero__intro {
+    display: contents;
+  }
+
+  .hero__visual,
+  .hero__name {
+    grid-area: 1 / 1;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .hero__visual::before {
+    width: 300%;
+  }
+
+  .hero__name {
+    z-index: 1;
+    align-self: end;
+    width: calc(var(--monitor-width) * 0.66);
+    margin-bottom: calc(var(--monitor-height) * 0.27);
+    color: var(--text-screen);
+    font-size: calc(var(--monitor-width) * 0.14);
+    line-height: 0.9;
+    text-shadow: var(--glow-screen);
+    animation: screen-on var(--boot-screen) steps(5, end) backwards;
+  }
+
+  .hero__fabric {
+    mask-image: linear-gradient(#000 36%, transparent 50%);
+  }
+
+  .hero__expertise,
+  .hero__verb {
+    display: none;
+  }
+
+  .hero__actions {
+    order: 1;
+    justify-self: stretch;
+    gap: var(--space-2);
+  }
+
+  .hero__actions .button {
+    font-size: var(--size-label);
+    letter-spacing: 0;
+  }
+
+  .hero__actions .button:first-child {
+    flex-grow: 1;
+    justify-content: center;
+    padding-inline: var(--space-3);
+  }
+
+  .hero__summary {
+    order: 2;
+    margin-top: var(--space-4);
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    --monitor-width: min(40vw, 100svh - var(--header-height));
+
+    align-items: start;
+    gap: var(--space-6);
+    padding: calc(var(--header-height) + var(--space-3)) 0 var(--space-6);
+  }
+
+  .hero__intro {
+    gap: var(--space-4);
+  }
+
+  .hero__visual::before {
+    width: 360%;
+  }
+}

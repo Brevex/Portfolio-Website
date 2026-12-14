@@ -1,0 +1,143 @@
+.technologies {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-5) 0;
+}
+
+.technologies__item {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-family: var(--font-terminal);
+  font-size: var(--size-label);
+  line-height: 1;
+  animation: technology-on var(--motion-base) var(--boot-technologies) backwards;
+}
+
+@supports (animation-delay: calc(sibling-index() * 1ms)) {
+  .technologies__item {
+    animation-delay: calc(var(--boot-technologies) + sibling-index() * 60ms);
+  }
+}
+
+@keyframes technology-on {
+  from {
+    color: var(--line-subtle);
+  }
+
+  50% {
+    color: var(--text-bright);
+  }
+}
+
+.technologies__item[data-active] {
+  color: var(--text-bright);
+}
+
+.idle-flash {
+  opacity: 0;
+}
+
+[data-active] .idle-flash {
+  animation: idle-flash var(--motion-idle);
+}
+
+[data-active] .idle-dip {
+  animation: idle-dip var(--motion-idle);
+}
+
+[data-active] .idle-dip--second {
+  animation-delay: 120ms;
+}
+
+[data-active] .idle-dip--third {
+  animation-delay: 240ms;
+}
+
+[data-active] .idle-hop {
+  animation: idle-hop var(--motion-idle);
+}
+
+[data-active] .idle-sway {
+  animation: idle-sway var(--motion-idle);
+}
+
+@keyframes idle-flash {
+  0%,
+  40%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+
+  20%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes idle-dip {
+  0%,
+  40%,
+  80%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  60% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes idle-hop {
+  0%,
+  80%,
+  100% {
+    transform: none;
+  }
+
+  20%,
+  60% {
+    transform: translateY(-2px);
+  }
+
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes idle-sway {
+  0%,
+  40%,
+  80%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: translateX(-1px);
+  }
+
+  60% {
+    transform: translateX(1px);
+  }
+}
+
+@media (max-width: 900px) {
+  .technologies {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .technologies__item {
+    font-size: var(--size-body);
+  }
+
+  .technologies__item svg {
+    width: 48px;
+    height: 48px;
+  }
+}

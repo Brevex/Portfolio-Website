@@ -1,0 +1,12 @@
+{{#> section}}
+  <ul class="contact">
+    {{#each entries}}
+      <li class="contact__item">
+        <a class="contact__link reticle" href="{{href}}">
+          <span class="contact__label">{{label}}</span>
+          <span class="contact__address bracketed">{{address}}</span>
+        </a>
+      </li>
+    {{/each}}
+  </ul>
+{{/section}}

@@ -1,0 +1,19 @@
+.bracketed::before,
+.bracketed::after {
+  color: var(--text-muted);
+}
+
+.bracketed::before {
+  content: "[ " / "";
+}
+
+.bracketed::after {
+  content: " ]" / "";
+}
+
+@media (hover: hover) {
+  :is(a, button):hover > .bracketed::before,
+  :is(a, button):hover > .bracketed::after {
+    color: inherit;
+  }
+}

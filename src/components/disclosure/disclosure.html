@@ -1,0 +1,12 @@
+<details class="disclosure">
+  <summary class="button reticle disclosure__toggle">
+    <span class="disclosure__label disclosure__label--show">
+      <span class="disclosure__text">{{@root.ui.showDetails}}</span>
+    </span>
+    <span class="disclosure__label disclosure__label--hide">
+      <span class="disclosure__text">{{@root.ui.hideDetails}}</span>
+    </span>
+    <span class="visually-hidden">: {{> disclosure-subject}}</span>
+  </summary>
+  {{> @partial-block}}
+</details>

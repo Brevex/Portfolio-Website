@@ -1,11 +1,15 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
-import { SpeedInsightsService } from './app/services/speed-insights.service';
+import { initDiskScan } from './components/disk-scan/disk-scan.ts';
+import { initHaze } from './components/haze/haze.ts';
+import { initScrollAim } from './components/reticle/scroll-aim.ts';
+import { initFabricScan } from './sections/hero/fabric-scan.ts';
+import { initSiteFooter } from './sections/site-footer/site-footer.ts';
+import { initSiteHeader } from './sections/site-header/site-header.ts';
+import { initTechnologies } from './sections/technologies/technologies.ts';
 
-bootstrapApplication(App, appConfig)
-  .then((appRef) => {
-    // Initialize Speed Insights after the app is bootstrapped
-    appRef.injector.get(SpeedInsightsService);
-  })
-  .catch((err) => console.error(err));
+initSiteHeader();
+initHaze();
+initScrollAim();
+initFabricScan();
+initTechnologies();
+initDiskScan();
+initSiteFooter();

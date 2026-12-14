@@ -1,0 +1,48 @@
+.reticle {
+  position: relative;
+}
+
+.reticle::before {
+  --reticle-size: 10px;
+  --reticle-weight: 1px;
+  --reticle-ends:
+    var(--reticle-color, var(--text-secondary)) var(--reticle-size),
+    transparent 0 calc(100% - var(--reticle-size)),
+    var(--reticle-color, var(--text-secondary)) 0;
+
+  content: "";
+  position: absolute;
+  inset: var(--reticle-from, -14px);
+  background:
+    linear-gradient(90deg, var(--reticle-ends)) top / 100% var(--reticle-weight) no-repeat,
+    linear-gradient(90deg, var(--reticle-ends)) bottom / 100% var(--reticle-weight) no-repeat,
+    linear-gradient(var(--reticle-ends)) left / var(--reticle-weight) 100% no-repeat,
+    linear-gradient(var(--reticle-ends)) right / var(--reticle-weight) 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: inset var(--motion-fast);
+}
+
+:is(a, button, summary).reticle:is(:active, :focus-visible)::before,
+.reticle[data-aimed]::before,
+[data-scan="locked"] .reticle::before {
+  inset: var(--reticle-to, -6px);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  :is(a, button, summary).reticle:hover::before {
+    inset: var(--reticle-to, -6px);
+    opacity: 1;
+  }
+}
+
+.reticle:focus-visible {
+  outline-color: transparent;
+}
+
+.reticle:focus-visible::before {
+  --reticle-color: var(--text-bright);
+  --reticle-size: 14px;
+  --reticle-weight: 2px;
+}

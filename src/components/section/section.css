@@ -1,0 +1,33 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.section__title {
+  font-family: var(--font-pixel);
+  font-size: var(--size-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-pixel);
+}
+
+.section__prompt {
+  white-space: nowrap;
+}
+
+.section__prompt::after {
+  content: "_";
+  visibility: hidden;
+}
+
+[data-current] .section__prompt::after {
+  visibility: visible;
+  animation: blink 1s steps(1, end) 5;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

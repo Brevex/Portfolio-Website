@@ -1,0 +1,118 @@
+.disk-scan {
+  --block: 12px;
+
+  --disk-used: var(--surface-raised);
+  --disk-free: var(--surface-page);
+  --disk-used-read: var(--surface-highlight);
+  --disk-free-read: var(--surface-card);
+  --disk-head: var(--marker);
+
+  --photo-night: var(--surface-highlight);
+  --photo-dusk: var(--line-default);
+  --photo-sun: var(--text-screen);
+  --photo-mountain: var(--line-strong);
+  --photo-snow: var(--text-secondary);
+  --photo-ground: var(--line-subtle);
+}
+
+.disk-scan[hidden] {
+  display: none;
+}
+
+.disk-scan__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-5);
+}
+
+.disk-scan__frame {
+  padding: var(--space-3);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-subtle);
+}
+
+.disk-scan__disk,
+.disk-scan__photo {
+  display: block;
+  height: calc(16 * var(--block));
+  image-rendering: pixelated;
+}
+
+.disk-scan__disk {
+  width: 100%;
+}
+
+.disk-scan__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.disk-scan__frame--photo {
+  --reticle-to: 5px;
+}
+
+.disk-scan__caption {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .disk-scan__stage {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+  }
+
+  .disk-scan__frame {
+    grid-area: 1 / 1;
+    padding: 0;
+    border: 0;
+  }
+
+  .disk-scan__disk,
+  .disk-scan__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .disk-scan__photo {
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .disk-scan__frame--photo {
+    --reticle-to: 12px;
+
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .disk-scan__stage::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 100%;
+    width: calc(100% / 28);
+    background: linear-gradient(var(--disk-head) 84%, transparent 0) 0 0 / 84% calc(100% / 16) repeat-y;
+    translate: calc(-100% - 1px);
+    opacity: 0;
+  }
+
+  [data-scan="locked"] .disk-scan__frame--photo {
+    clip-path: inset(0);
+    transition: clip-path var(--motion-develop);
+  }
+
+  [data-scan="locked"] .disk-scan__stage::after {
+    left: 0;
+    opacity: 1;
+    transition: left var(--motion-develop);
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  [data-scan="locked"] .disk-scan__frame--photo {
+    --reticle-to: 12px 12px 12px calc(50% + 12px);
+
+    clip-path: inset(0 0 0 50%);
+  }
+}

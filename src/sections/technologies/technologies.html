@@ -1,0 +1,10 @@
+<section aria-label="{{@root.ui.technologies}}">
+  <ul class="technologies">
+    {{#each technologies}}
+      <li class="technologies__item">
+        {{> (lookup . "icon")}}
+        <span>{{name}}</span>
+      </li>
+    {{/each}}
+  </ul>
+</section>
